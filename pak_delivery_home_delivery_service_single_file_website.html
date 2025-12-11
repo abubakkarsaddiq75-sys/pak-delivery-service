@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pak Delivery — Home Delivery Service</title>
+  <meta name="description" content="Pak Delivery — Fast, reliable home delivery in your area. Order online, view prices, file complaints, and contact us." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    :root{--green:#0ea365;--dark:#16323f;--muted:#6b7b86;--glass: rgba(255,255,255,0.06);}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#0f1724;background:linear-gradient(180deg,#f8fafc, #eef2f6)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* ---------- NAV ---------- */
+    header{background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(12,20,25,0.06);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(145deg,var(--green),#06b57a);color:#fff;font-weight:700}
+    nav a{margin-left:12px;font-weight:600;color:var(--dark)}
+    .cta{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+
+    /* ---------- HERO ---------- */
+    .hero{display:flex;gap:28px;align-items:center;padding:32px;margin-top:18px}
+    .hero-left{flex:1}
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .features{display:flex;gap:12px;flex-wrap:wrap}
+    .feature{background:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 6px 16px rgba(12,20,25,0.04);font-weight:600}
+    .hero-right{width:360px}
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 10px 28px rgba(12,20,25,0.06)}
+
+    /* ---------- SERVICES ---------- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .service{background:linear-gradient(180deg,#fff,#fbfeff);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,20,25,0.04)}
+    .service h3{margin:0 0 8px}
+    .price-tag{font-weight:800;color:var(--green)}
+
+    /* ---------- FORM ---------- */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6eef2;font-size:15px}
+    button{border:0;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid #e2eef0}
+
+    /* ---------- PRICES & CONTACT ---------- */
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(12,20,25,0.04)}
+    th,td{padding:12px;text-align:left;border-bottom:1px solid #f2f6f8}
+    th{background:#fbfeff}
+
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:#fff;display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:880px){.hero{flex-direction:column}.hero-right{width:100%}.brand .brand-name{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- Simple SVG mark inside colored square -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="5" fill="white" opacity="0.08"/>
+            <path d="M6 12h8l-2 4 6-8H9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:16px">Pak Delivery</div>
+          <div style="font-size:12px;color:var(--muted)">Home delivery — fast & reliable</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#order">Order</a>
+        <a href="#prices">Prices</a>
+        <a href="#complaint">Complaint</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#order">Order Now</a>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Fast, safe home delivery — wherever you are</h1>
+        <p>Pak Delivery brings goods from shops, restaurants and pharmacies right to your door. Track orders, pay on delivery, or choose online payment.</p>
+        <div class="features">
+          <div class="feature">Live tracking</div>
+          <div class="feature">Trusted riders</div>
+          <div class="feature">Cash or online pay</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px">
+          <a class="btn-primary" href="#order">Make an Order</a>
+          <a class="btn-ghost" href="#services">View Services</a>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="card">
+          <h3 style="margin-top:0">Quick Order</h3>
+          <form id="quickOrder">
+            <label>Full name <input required name="name" placeholder="e.g. Ali Khan"></label>
+            <label>Phone <input required name="phone" placeholder="03xxxxxxxxx"></label>
+            <label>Pickup address <input required name="pickup" placeholder="Pickup location"></label>
+            <label>Drop address <input required name="drop" placeholder="Delivery address"></label>
+            <label>Service
+              <select name="service">
+                <option value="parcel">Parcel Delivery</option>
+                <option value="groceries">Groceries</option>
+                <option value="food">Food Delivery</option>
+                <option value="pharmacy">Pharmacy</option>
+              </select>
+            </label>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="submit" class="btn-primary">Submit Order</button>
+              <button type="button" id="clearQuick" class="btn-ghost">Clear</button>
+            </div>
+          </form>
+          <div id="quickMsg" style="margin-top:10px;color:var(--muted)"></div>
+        </div>
+
+        <div style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px">Or call us on <a href="tel:+966000000000">+966 000 000 000</a></div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="grid">
+        <div class="service">
+          <h3>Parcel Delivery</h3>
+          <p>Fast delivery for packages of all sizes. Door-to-door service with proof of delivery.</p>
+          <div class="price-tag">Starting from 20 SAR</div>
+        </div>
+        <div class="service">
+          <h3>Food Delivery</h3>
+          <p>Partnered with local restaurants to bring hot meals to your doorstep.</p>
+          <div class="price-tag">Delivery fee varies</div>
+        </div>
+        <div class="service">
+          <h3>Grocery Shopping</h3>
+          <p>We shop and deliver household groceries (you can upload a list when ordering).</p>
+          <div class="price-tag">Service charge 10% + fee</div>
+        </div>
+        <div class="service">
+          <h3>Medicine & Pharmacy</h3>
+          <p>Urgent medicine deliveries from nearby pharmacies (prescription upload available).</p>
+          <div class="price-tag">From 25 SAR</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" style="margin-top:18px">
+      <h2>Place an Order</h2>
+      <div class="card">
+        <form id="orderForm">
+          <label>Full name <input required name="name"></label>
+          <label>Phone <input required name="phone"></label>
+          <label>Pickup address <input required name="pickup"></label>
+          <label>Drop address <input required name="drop"></label>
+          <label>Service type
+            <select name="serviceType">
+              <option value="parcel">Parcel</option>
+              <option value="groceries">Groceries</option>
+              <option value="food">Food</option>
+              <option value="pharmacy">Pharmacy</option>
+            </select>
+          </label>
+          <label>Items / Notes <textarea name="notes" rows="3" placeholder="Short list of items or instructions"></textarea></label>
+          <label>Payment method
+            <select name="payment">
+              <option>Cash on delivery</option>
+              <option>Online payment</option>
+            </select>
+          </label>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="submit" class="btn-primary">Confirm Order</button>
+            <button type="button" id="saveDraft" class="btn-ghost">Save Draft</button>
+          </div>
+        </form>
+        <div id="orderResponse" style="margin-top:10px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+    <section id="prices" style="margin-top:18px">
+      <h2>Prices</h2>
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Details</th><th>From</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Parcel</td><td>Local same-city delivery (up to 5kg)</td><td>20 SAR</td></tr>
+          <tr><td>Parcel (5–20kg)</td><td>Larger parcel</td><td>40 SAR</td></tr>
+          <tr><td>Food</td><td>Restaurant deliveries</td><td>5 SAR</td></tr>
+          <tr><td>Groceries</td><td>Shopping + delivery</td><td>25 SAR + 10% service</td></tr>
+          <tr><td>Pharmacy</td><td>Urgent medicine delivery</td><td>25 SAR</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="complaint" style="margin-top:18px">
+      <h2>File a Complaint</h2>
+      <div class="card">
+        <form id="complaintForm">
+          <label>Your name <input required name="cname"></label>
+          <label>Your phone <input required name="cphone"></label>
+          <label>Order number (if any) <input name="corder"></label>
+          <label>Complaint details <textarea required name="cdetails" rows="4"></textarea></label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="submit" class="btn-primary">Send Complaint</button>
+            <button type="button" id="clearComplaint" class="btn-ghost">Clear</button>
+          </div>
+        </form>
+        <div id="complaintMsg" style="margin-top:10px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h2>Contact</h2>
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:14px">
+        <div>
+          <div class="card">
+            <h3>Get in touch</h3>
+            <p style="margin-top:6px">Phone: <a href="tel:+966000000000">+966 000 000 000</a><br>Email: <a href="mailto:info@pakdelivery.example">info@pakdelivery.example</a></p>
+            <p style="color:var(--muted)">Working hours: 7:00 — 23:00 (All days)</p>
+            <p style="color:var(--muted)">Follow us: <a href="#">Facebook</a> · <a href="#">Instagram</a></p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Quick map</h3>
+            <div style="height:180px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:linear-gradient(180deg,#f7fbfb,#fff);border-radius:8px">Map placeholder</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>Pak Delivery</strong> — All rights reserved</div>
+      <div>Made with ♥ — <a href="#contact">Contact us</a></div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Basic client-side behaviour (no backend). Replace with real API calls when available.
+    const qForm = document.getElementById('quickOrder');
+    const quickMsg = document.getElementById('quickMsg');
+    qForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(qForm);
+      quickMsg.textContent = 'Thank you '+fd.get('name')+'. Your quick order has been received. We will contact you on '+fd.get('phone')+'.';
+      qForm.reset();
+    });
+    document.getElementById('clearQuick').addEventListener('click', ()=>{qForm.reset();quickMsg.textContent=''})
+
+    // Full order form with localStorage draft
+    const orderForm = document.getElementById('orderForm');
+    const orderResponse = document.getElementById('orderResponse');
+    const saveDraft = document.getElementById('saveDraft');
+    // load draft
+    if(localStorage.getItem('pak_order_draft')){
+      try{ const d = JSON.parse(localStorage.getItem('pak_order_draft'));
+        for(const k in d) if(orderForm.elements[k]) orderForm.elements[k].value = d[k];
+        orderResponse.textContent = 'Loaded saved draft.'
+      }catch(e){}
+    }
+    saveDraft.addEventListener('click', ()=>{
+      const fd = new FormData(orderForm); let obj = {}; fd.forEach((v,k)=>obj[k]=v);
+      localStorage.setItem('pak_order_draft', JSON.stringify(obj));
+      orderResponse.textContent = 'Draft saved locally.'
+    })
+    orderForm.addEventListener('submit', e=>{
+      e.preventDefault(); const fd = new FormData(orderForm);
+      // Create a fake order number
+      const orderNumber = 'PD'+Math.floor(Math.random()*900000+100000);
+      orderResponse.innerHTML = '✅ Order confirmed. Order number: <strong>'+orderNumber+'</strong>. We will call '+fd.get('phone')+'.';
+      orderForm.reset(); localStorage.removeItem('pak_order_draft');
+    })
+
+    // Complaint form
+    const comp = document.getElementById('complaintForm');
+    const compMsg = document.getElementById('complaintMsg');
+    comp.addEventListener('submit', e=>{
+      e.preventDefault(); const fd = new FormData(comp);
+      compMsg.textContent = 'Thank you '+fd.get('cname')+'. Your complaint has been received and will be reviewed within 48 hours.';
+      comp.reset();
+    });
+    document.getElementById('clearComplaint').addEventListener('click', ()=>{comp.reset();compMsg.textContent=''});
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{ const href = a.getAttribute('href'); if(href.length>1){ e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'}) } })
+    })
+  </script>
+</body>
+</html>
